@@ -299,9 +299,16 @@ npm run build
 
 ## Code0 development activities
 
-Code0 use is a required part of the Frigga Cloud assessment. The activity log in [docs/CODE0-ACTIVITY-LOG.md](docs/CODE0-ACTIVITY-LOG.md) provides five suggested tasks, prompts and evidence fields.
+## Code0 development activities
 
-Run the prompts in the installed Code0 extension during your own development session. Review the suggestions, verify the changes, run the relevant tests and record the actual results. Do not submit an activity as completed until you have performed it and captured evidence.
+Three Code0 activities were completed:
+
+1. FoodLink Architecture Analysis
+2. Backend Security Review
+3. React Forms and Validation Review
+
+Detailed prompts, findings and evidence are documented in
+[Code0 Activity Log](docs/CODE0-ACTIVITY-LOG.md).
 
 ## Screenshots and demonstration
 
@@ -319,6 +326,7 @@ Follow [the demo script](docs/DEMO-SCRIPT.md) to record a short walkthrough. The
 
 #### Home Page
 ![Home Page](screenshots/01-home.png)
+
 
 #### Donate Food
 ![Donate Food](screenshots/02-donate-food.png)
