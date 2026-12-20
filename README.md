@@ -176,7 +176,7 @@ FoodLink-MERN/
 ### 1. Get the project
 
 ```bash
-git clone YOUR_PUBLIC_GITHUB_REPOSITORY_URL.git
+git clone https://github.com/Vishiiii819/FoodLink-MERN.git
 cd FoodLink-MERN
 ```
 
@@ -289,7 +289,7 @@ npm test
 
 The backend test suite uses Node.js built-in test tools. It checks registration validation, login validation, donation validation, date handling, literal search escaping and donation status rules.
 
-The current automated suite contains 14 unit tests. Database-backed API workflows must also be checked locally with MongoDB running. Follow [the testing guide](docs/TESTING.md) and record the results before submitting the repository.
+The current automated suite contains 15 unit tests. Database-backed API workflows must also be checked locally with MongoDB running. Follow [the testing guide](docs/TESTING.md) and record the results before submitting the repository.
 
 Build the React application with:
 
