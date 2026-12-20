@@ -315,6 +315,23 @@ Capture screenshots from the running application and save them in `screenshots/`
 
 Follow [the demo script](docs/DEMO-SCRIPT.md) to record a short walkthrough. The repository includes the screenshot folder and capture instructions. Add real application screenshots after running the project locally.
 
+### Application Screenshots
+
+#### Home Page
+![Home Page](screenshots/01-home.png)
+
+#### Donate Food
+![Donate Food](screenshots/02-donate-food.png)
+
+#### NGO Registration
+![NGO Registration](screenshots/03-ngo-register.png)
+
+#### NGO Dashboard
+![NGO Dashboard](screenshots/04-ngo-dashboard.png)
+
+#### Pickup History
+![Pickup History](screenshots/05-pickup-history.png)
+
 ## Security notes
 
 - Passwords are hashed with bcrypt before storage.
