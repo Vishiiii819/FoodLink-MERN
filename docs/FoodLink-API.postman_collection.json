@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "FoodLink MERN API",
+    "description": "API requests for NGO authentication, food donation creation, listing, claiming and pickup completion.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "donationId", "value": "" },
+    { "key": "pickupDate", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Health endpoint returns 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register NGO",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organizationName\": \"Helping Hands Trust\",\n  \"contactName\": \"Aarav Shah\",\n  \"email\": \"team@example.org\",\n  \"phone\": \"+919876543210\",\n  \"address\": \"Baner, Pune, Maharashtra\",\n  \"password\": \"StrongPass123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('NGO registration returns 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('token', pm.response.json().data.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login NGO",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"team@example.org\",\n  \"password\": \"StrongPass123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login returns 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "  pm.collectionVariables.set('token', pm.response.json().data.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Food Donation",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"donorName\": \"Green Leaf Restaurant\",\n  \"donorEmail\": \"donor@example.org\",\n  \"donorPhone\": \"+919876543210\",\n  \"foodName\": \"Fresh vegetable meal boxes\",\n  \"category\": \"Prepared Meals\",\n  \"quantity\": 25,\n  \"unit\": \"meals\",\n  \"servings\": 25,\n  \"pickupAddress\": \"Deccan Gymkhana, Pune, Maharashtra\",\n  \"pickupDate\": \"{{pickupDate}}\",\n  \"pickupTime\": \"18:00\",\n  \"expiryDate\": \"{{pickupDate}}\",\n  \"notes\": \"Packed in food-safe containers.\"\n}"
+        },
+        "url": "{{baseUrl}}/donations"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const pickup = new Date();",
+              "pickup.setDate(pickup.getDate() + 2);",
+              "pm.collectionVariables.set('pickupDate', pickup.toISOString().slice(0, 10));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Donation is created', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('donationId', pm.response.json().data.donation._id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List Available Donations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/donations?limit=12"
+      }
+    },
+    {
+      "name": "Current NGO Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "NGO Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donations/stats"
+      }
+    },
+    {
+      "name": "Claim Donation",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donations/{{donationId}}/claim"
+      }
+    },
+    {
+      "name": "My Donation History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donations/mine"
+      }
+    },
+    {
+      "name": "Complete Pickup",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donations/{{donationId}}/complete"
+      }
+    },
+    {
+      "name": "Release Donation",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donations/{{donationId}}/release"
+      }
+    }
+  ]
+}
